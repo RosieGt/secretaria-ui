@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Secretaria Digital - Acesso</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-4">Secretaria Acadêmica</h3>
+                        
+                        <form id="formLogin">
+                            <h5>Entrar</h5>
+                            <div class="mb-3">
+                                <input type="email" id="loginEmail" class="form-control" placeholder="E-mail" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" id="loginSenha" class="form-control" placeholder="Senha" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Acessar Sistema</button>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <form id="formCadastro">
+                            <h5>Criar Conta (Aluno)</h5>
+                            <div class="mb-2">
+                                <input type="text" id="cadNome" class="form-control" placeholder="Nome Completo" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="email" id="cadEmail" class="form-control" placeholder="E-mail" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="password" id="cadSenha" class="form-control" placeholder="Senha" required>
+                            </div>
+                            <div class="mb-2">
+                                <select id="cadTipo" class="form-select">
+                                    <option value="aluno" selected>Sou Aluno / Ex-aluno</option>
+                                    <option value="secretaria">Sou da Secretaria Escolar</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-outline-success w-100">Cadastrar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel - Secretaria Digital</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary px-4">
+        <span class="navbar-brand">Secretaria Digital</span>
+        <div class="text-white">
+            <span id="userInfo" class="me-3"></span>
+            <button onclick="logout()" class="btn btn-sm btn-light">Sair</button>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div id="areaAluno" class="card mb-4 d-none">
+            <div class="card-header">Solicitar Novo Documento</div>
+            <div class="card-body">
+                <form id="formPedido" class="row g-3">
+                     <div class="col-md-12">
+                        <input type="text" id="nomeAluno" class="form-control" placeholder="Nome Completo do Aluno (como sairá no documento)" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="dtNascimento" class="form-control" placeholder="Data Nasc. (DD/MM/AAAA)" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="conclusao" class="form-control" placeholder="Ano de Conclusão" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="nomeMae" class="form-control" placeholder="Nome da Mãe">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="celular" class="form-control" placeholder="Telefone Celular">
+                    </div>
+                    <div class="col-12">
+                        <input type="text" id="descricao" class="form-control" placeholder="Documento desejado (Ex: Histórico Escolar)" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Enviar Solicitação</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Solicitações Registradas</div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Aluno</th>
+                            <th>Documento</th>
+                            <th>Data</th>
+                            <th>Status</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaPedidos"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
