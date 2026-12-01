@@ -1,6 +1,5 @@
 const API_URL = "http://localhost:5000/api";
 
-
 const formCadastro = document.getElementById("formCadastro");
 if (formCadastro) {
     formCadastro.addEventListener("submit", async (e) => {
@@ -8,18 +7,26 @@ if (formCadastro) {
         const payload = {
             nome: document.getElementById("cadNome").value,
             email: document.getElementById("cadEmail").value,
-            senha: document.getElementById("cadSenha").value,
-           
+            senha: document.getElementById("cadSenha").value
         };
 
-        const res = await fetch(`${API_URL}/cadastro`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        alert(data.mensagem || data.erro);
-        if (res.ok) formCadastro.reset();
+        try {
+            const res = await fetch(`${API_URL}/cadastro`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            alert(data.mensagem || data.erro);
+
+            if (res.ok) {
+                formCadastro.reset();
+                window.location.href = "index.html";
+            }
+        } catch (err) {
+            alert("Erro ao conectar com a API. Verifique se o Python está rodando.");
+            console.error(err);
+        }
     });
 }
 
@@ -32,22 +39,26 @@ if (formLogin) {
             senha: document.getElementById("loginSenha").value
         };
 
-        const res = await fetch(`${API_URL}/login`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
+        try {
+            const res = await fetch(`${API_URL}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
 
-        if (res.ok) {
-            localStorage.setItem("usuario", JSON.stringify(data.usuario));
-            window.location.href = "painel.html";
-        } else {
-            alert(data.erro);
+            if (res.ok) {
+                localStorage.setItem("usuario", JSON.stringify(data.usuario));
+                window.location.href = "painel.html";
+            } else {
+                alert(data.erro);
+            }
+        } catch (err) {
+            alert("Erro ao conectar com a API. Verifique se o Python está rodando.");
+            console.error(err);
         }
     });
 }
-
 
 if (window.location.pathname.includes("painel.html")) {
     const usuario = JSON.parse(localStorage.getItem("usuario"));
@@ -55,7 +66,6 @@ if (window.location.pathname.includes("painel.html")) {
 
     document.getElementById("userInfo").innerText = `${usuario.nome} (${usuario.tipo})`;
 
-    
     if (usuario.tipo === "aluno") {
         document.getElementById("areaAluno").classList.remove("d-none");
     }
@@ -63,35 +73,36 @@ if (window.location.pathname.includes("painel.html")) {
     carregarPedidos(usuario);
 
     const formPedido = document.getElementById("formPedido");
-    formPedido.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const payload = {
-            nome_aluno: document.getElementById("nomeAluno").value,
-            dt_nascimento: document.getElementById("dtNascimento").value,
-            conclusao: document.getElementById("conclusao").value,
-            nome_mae: document.getElementById("nomeMae").value,
-            nr_tel_celular: document.getElementById("celular").value,
-            descricao: document.getElementById("descricao").value,
-            owner: usuario.email
-        };
+    if (formPedido) {
+        formPedido.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                nome_aluno: document.getElementById("nomeAluno").value,
+                dt_nascimento: document.getElementById("dtNascimento").value,
+                conclusao: document.getElementById("conclusao").value,
+                nome_mae: document.getElementById("nomeMae").value,
+                nr_tel_celular: document.getElementById("celular").value,
+                descricao: document.getElementById("descricao").value,
+                owner: usuario.email
+            };
 
-        const res = await fetch(`${API_URL}/pedidos`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            const res = await fetch(`${API_URL}/pedidos`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                formPedido.reset();
+                carregarPedidos(usuario);
+            }
         });
-
-        if (res.ok) {
-            formPedido.reset();
-            carregarPedidos(usuario);
-        }
-    });
+    }
 }
 
 async function carregarPedidos(usuario) {
-    
-    const url = usuario.tipo === "aluno" 
-        ? `${API_URL}/pedidos?owner=${usuario.email}` 
+    const url = usuario.tipo === "aluno"
+        ? `${API_URL}/pedidos?owner=${usuario.email}`
         : `${API_URL}/pedidos`;
 
     const res = await fetch(url);
