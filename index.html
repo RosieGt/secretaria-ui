@@ -2,55 +2,43 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Secretaria Digital - Acesso</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Secretaria Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-light d-flex align-items-center vh-100">
-    <div class="container">
+<body class="bg-light">
+
+    <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-5">
-                <div class="card shadow">
-                    <div class="card-body p-4">
-                        <h3 class="text-center mb-4">Secretaria Acadêmica</h3>
-                        
-                        <form id="formLogin">
-                            <h5>Entrar</h5>
-                            <div class="mb-3">
-                                <input type="email" id="loginEmail" class="form-control" placeholder="E-mail" required>
-                            </div>
-                            <div class="mb-3">
-                                <input type="password" id="loginSenha" class="form-control" placeholder="Senha" required>
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Acessar Sistema</button>
-                        </form>
+                <div class="card shadow p-4 border-0">
+                    <h3 class="text-primary mb-3 text-center">📚 Entrar na Secretaria Digital</h3>
+                    
+                    <form id="formLogin">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">E-mail</label>
+                            <input type="email" class="form-control rounded-pill px-3" id="loginEmail" placeholder="seu@email.com" required>
+                        </div>
 
-                        <hr class="my-4">
+                        <div class="mb-3">
+                            <label for="loginSenha" class="form-label">Senha</label>
+                            <input type="password" class="form-control rounded-pill px-3" id="loginSenha" placeholder="Sua senha" required>
+                        </div>
 
-                        <form id="formCadastro">
-                            <h5>Criar Conta (Aluno)</h5>
-                            <div class="mb-2">
-                                <input type="text" id="cadNome" class="form-control" placeholder="Nome Completo" required>
-                            </div>
-                            <div class="mb-2">
-                                <input type="email" id="cadEmail" class="form-control" placeholder="E-mail" required>
-                            </div>
-                            <div class="mb-2">
-                                <input type="password" id="cadSenha" class="form-control" placeholder="Senha" required>
-                            </div>
-                            <div class="mb-2">
-                                <select id="cadTipo" class="form-select">
-                                    <option value="aluno" selected>Sou Aluno / Ex-aluno</option>
-                                    <option value="secretaria">Sou da Secretaria Escolar</option>
-                                </select>
-                            </div>
-
-                            <button type="submit" class="btn btn-outline-success w-100">Cadastrar</button>
-                        </form>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Entrar</button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <a href="cadastro.html" class="text-decoration-none">Não tem conta? Cadastre-se como aluno</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
