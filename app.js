@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://secretaria-api-aqpp.onrender.com/api";
 
 let todosPedidos = [];
 let pedidosFiltrados = [];
@@ -145,7 +145,7 @@ if (window.location.pathname.includes("painel.html")) {
     if (btnBuscar) btnBuscar.addEventListener("click", executarBusca);
 
     
-    
+
     const formEditarPedido = document.getElementById("formEditarPedido");
     if (formEditarPedido) {
         formEditarPedido.addEventListener("submit", async (e) => {
