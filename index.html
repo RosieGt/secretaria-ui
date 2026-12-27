@@ -3,42 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Secretaria Digital</title>
+    <title>SystDoc - Secretaria Digital</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="https://jsdelivr.net">
+   
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            min-height: 360px;
+        }
+    </style>
 </head>
-<body class="bg-light">
+<body class="bg-light d-flex flex-column min-vh-100">
 
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-5">
-                <div class="card shadow p-4 border-0">
-                    <h3 class="text-primary mb-3 text-center">📚 Entrar na Secretaria Digital</h3>
-                    
-                    <form id="formLogin">
-                        <div class="mb-3">
-                            <label for="loginEmail" class="form-label">E-mail</label>
-                            <input type="email" class="form-control rounded-pill px-3" id="loginEmail" placeholder="seu@email.com" required>
-                        </div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm px-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">📚 SystDoc</a>
+            <div class="d-flex gap-2" id="navBotoes">
+                <a href="login.html" class="btn btn-light btn-sm rounded-pill px-3 fw-bold text-primary">Entrar</a>
+                <a href="cadastro.html" class="btn btn-outline-light btn-sm rounded-pill px-3">Cadastrar-se</a>
+            </div>
+        </div>
+    </nav>
 
-                        <div class="mb-3">
-                            <label for="loginSenha" class="form-label">Senha</label>
-                            <input type="password" class="form-control rounded-pill px-3" id="loginSenha" placeholder="Sua senha" required>
-                        </div>
-
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Entrar</button>
-                        </div>
-                    </form>
-                    
-                    <div class="text-center mt-3">
-                        <a href="cadastro.html" class="text-decoration-none">Não tem conta? Cadastre-se como aluno</a>
-                    </div>
+   
+    <main class="container flex-grow-1">
+        <div class="hero-section text-white d-flex align-items-center rounded-3 shadow mt-5 mb-5">
+            <div class="container text-center py-5">
+                <h1 class="display-3 fw-bold">SystDoc</h1>
+                <p class="lead fs-3 fw-bold">Gestão de Documentação Acadêmica simplificada para você e para a escola.</p>
+                
+                <div class="mt-4" id="heroBotoes">
+                    <a href="login.html" class="btn btn-light btn-lg px-4 me-sm-3 fw-bold shadow text-primary">Entrar no Sistema</a>
+                    <a href="cadastro.html" class="btn btn-outline-light btn-lg px-4 shadow">Cadastrar-se</a>
                 </div>
             </div>
         </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <div class="row g-4 py-4 row-cols-1 row-cols-lg-3">
+            <div class="feature col text-center">
+                <div class="feature-icon bg-primary bg-gradient text-white fs-2 mb-3 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 4rem; height: 4rem;">
+                    <i class="bi bi-cloud-upload"></i>
+                </div>
+                <h3 class="fs-4 fw-bold">Envio Digital</h3>
+                <p class="text-muted">Solicite seus documentos diretamente pelo portal, sem precisar sair de casa.</p>
+            </div>
+            <div class="feature col text-center">
+                <div class="feature-icon bg-primary bg-gradient text-white fs-2 mb-3 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 4rem; height: 4rem;">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <h3 class="fs-4 fw-bold">Acompanhamento</h3>
+                <p class="text-muted">Veja em tempo real o status da sua solicitação através do nosso painel inteligente.</p>
+            </div>
+            <div class="feature col text-center">
+                <div class="feature-icon bg-primary bg-gradient text-white fs-2 mb-3 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 4rem; height: 4rem;">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h3 class="fs-4 fw-bold">Segurança</h3>
+                <p class="text-muted">Seus dados e documentos são protegidos e acessíveis apenas por você e pela administração.</p>
+            </div>
+        </div>
+    </main>
+
+    
+    <footer class="bg-white border-top py-4 mt-5 text-center text-muted">
+        <div class="container">
+            <small>&copy; 2026 Rosirene - Todos os direitos reservados.</small>
+        </div>
+    </footer>
+
+    <script src="https://jsdelivr.net"></script>
     <script src="app.js"></script>
 </body>
 </html>
