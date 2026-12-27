@@ -204,7 +204,7 @@ function renderizarTabela() {
             : `<span class="badge bg-warning text-dark">Pendente</span>`;
 
         const btnConcluir = (usuario.tipo === "secretaria" && !isConcluido)
-            ? `<button onclick="concluirPedido(${p.id})" class="btn btn-sm btn-success" title="Concluir"></button>`
+            ? `<button onclick="concluirPedido(${p.id})" class="btn btn-sm btn-success" title="Concluir">✓</button>`
             : "";
 
         tbody.innerHTML += `
