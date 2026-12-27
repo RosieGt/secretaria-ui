@@ -5,7 +5,7 @@ let pedidosFiltrados = [];
 let paginaAtual = 1;
 const ITENS_POR_PAGINA = 10;
 
-// --- 0. TELA INICIAL (index.html) ---
+
 const heroBotoes = document.getElementById("heroBotoes");
 const navBotoes = document.getElementById("navBotoes");
 if (heroBotoes && navBotoes) {
@@ -19,7 +19,7 @@ if (heroBotoes && navBotoes) {
     }
 }
 
-// --- 1. TELA DE CADASTRO (cadastro.html) ---
+
 const formCadastro = document.getElementById("formCadastro");
 if (formCadastro) {
     formCadastro.addEventListener("submit", async (e) => {
@@ -117,8 +117,7 @@ if (window.location.pathname.includes("painel.html")) {
                     formPedido.reset();
                     carregarPedidos(usuario);
                 } else {
-                    const erro = await res.json();
-                    alert("Erro ao salvar pedido: " + (erro.erro || "Verifique os dados."));
+                    alert("Erro ao salvar solicitação.");
                 }
             } catch (err) {
                 alert("Erro ao conectar com a API.");
@@ -127,7 +126,7 @@ if (window.location.pathname.includes("painel.html")) {
         });
     }
 
-   
+    
     function executarBusca() {
         const termo = document.getElementById("inputBusca").value.toLowerCase();
         pedidosFiltrados = todosPedidos.filter(p =>
@@ -145,6 +144,7 @@ if (window.location.pathname.includes("painel.html")) {
     if (inputBusca) inputBusca.addEventListener("input", executarBusca);
     if (btnBuscar) btnBuscar.addEventListener("click", executarBusca);
 
+    
     
     const formEditarPedido = document.getElementById("formEditarPedido");
     if (formEditarPedido) {
@@ -170,6 +170,8 @@ if (window.location.pathname.includes("painel.html")) {
             if (res.ok) {
                 bootstrap.Modal.getInstance(document.getElementById("modalEditar")).hide();
                 carregarPedidos(usuario);
+            } else {
+                alert("Erro ao editar o pedido.");
             }
         });
     }
@@ -196,14 +198,13 @@ function renderizarTabela() {
     const pedidosPagina = pedidosFiltrados.slice(inicio, fim);
 
     pedidosPagina.forEach(p => {
-        
         const isConcluido = p.status.toLowerCase() === "concluido" || p.status.toLowerCase() === "concluída";
         const badgeStatus = isConcluido
             ? `<span class="badge bg-success">Concluída</span>`
             : `<span class="badge bg-warning text-dark">Pendente</span>`;
 
         const btnConcluir = (usuario.tipo === "secretaria" && !isConcluido)
-            ? `<button onclick="concluirPedido(${p.id})" class="btn btn-sm btn-success" title="Concluir"><i class="bi bi-check-lg"></i>Concluir</button>`
+            ? `<button onclick="concluirPedido(${p.id})" class="btn btn-sm btn-success" title="Concluir">Concluir</button>`
             : "";
 
         tbody.innerHTML += `
@@ -216,9 +217,9 @@ function renderizarTabela() {
                 <td>
                     <div class="btn-group btn-group-sm" role="group">
                         ${btnConcluir}
-                        <button onclick="abrirDetalhar(${p.id})" class="btn btn-info text-white" title="Detalhar"><i class="bi bi-eye"></i>Detalhar</button>
-                        <button onclick="abrirEditar(${p.id})" class="btn btn-warning" title="Editar"><i class="bi bi-pencil"></i>Editar</button>
-                        <button onclick="excluirPedido(${p.id})" class="btn btn-danger" title="Excluir"><i class="bi bi-trash"></i>Excluir</button>
+                        <button onclick="abrirDetalhar(${p.id})" class="btn btn-info text-white">Detalhar</button>
+                        <button onclick="abrirEditar(${p.id})" class="btn btn-warning">Editar</button>
+                        <button onclick="excluirPedido(${p.id})" class="btn btn-danger">Excluir</button>
                     </div>
                 </td>
             </tr>
@@ -237,7 +238,6 @@ function renderizarPaginacao() {
     infoEl.innerText = `Mostrando ${Math.min(totalItens, ITENS_POR_PAGINA)} de ${totalItens} registro(s) — Página ${paginaAtual} de ${totalPaginas}`;
     paginacaoEl.innerHTML = "";
 
-    // Botão Anterior
     paginacaoEl.innerHTML += `
         <li class="page-item ${paginaAtual === 1 ? "disabled" : ""}">
             <button class="page-link" onclick="mudarPagina(${paginaAtual - 1})">Anterior</button>
@@ -252,77 +252,74 @@ function renderizarPaginacao() {
         `;
     }
 
-    // Botão Próximo
     paginacaoEl.innerHTML += `
         <li class="page-item ${paginaAtual === totalPaginas ? "disabled" : ""}">
-            <button class="page-link" onclick="mudarPagina(${paginaAtual + 1})">Próximo</button>
-        </li>
-    `;
+`;
 }
-
 function mudarPagina(novaPagina) {
 const totalPaginas = Math.ceil(pedidosFiltrados.length / ITENS_POR_PAGINA) || 1;
-    if (novaPagina >= 1 && novaPagina <= totalPaginas) {
-    paginaAtual = novaPagina;
-    renderizarTabela();
-    }
-    }
-    function abrirDetalhar(id) {
-    const p = todosPedidos.find(item => item.id === id);
-    if (!p) return;
-    document.getElementById("detId").innerText = p.id;
-    document.getElementById("detAluno").innerText = p.nome_aluno;
-    document.getElementById("detNascimento").innerText = p.dt_nascimento || "-";
-    document.getElementById("detMae").innerText = p.nome_mae || "-";
-    document.getElementById("detTelefone").innerText = p.nr_tel_celular || "-";
-    document.getElementById("detConclusao").innerText = p.conclusao;
-    document.getElementById("detDescricao").innerText = p.descricao;
-    document.getElementById("detData").innerText = p.date_added;
-    document.getElementById("detStatus").innerText = p.status.toLowerCase() === "concluido" ? "Concluída" : "Pendente";
-    new bootstrap.Modal(document.getElementById("modalDetalhar")).show();
-    }
-    function abrirEditar(id) {
-    const p = todosPedidos.find(item => item.id === id);
-    const usuario = JSON.parse(localStorage.getItem("usuario"));
-    if (!p) return;
-    document.getElementById("editId").value = p.id;
-    document.getElementById("editIdTitulo").innerText = p.id;
-    document.getElementById("editNomeAluno").value = p.nome_aluno;
-    document.getElementById("editDtNascimento").value = p.dt_nascimento || "";
-    document.getElementById("editConclusao").value = p.conclusao;
-    document.getElementById("editNomeMae").value = p.nome_mae || "";
-    document.getElementById("editCelular").value = p.nr_tel_celular || "";
-    document.getElementById("editDescricao").value = p.descricao;
-    document.getElementById("editStatus").value = p.status;
-
+if (novaPagina >= 1 && novaPagina <= totalPaginas) {
+paginaAtual = novaPagina;
+renderizarTabela();
+}
+}
+function abrirDetalhar(id) {
+const p = todosPedidos.find(item => item.id === id);
+if (!p) return;
+document.getElementById("detId").innerText = p.id;
+document.getElementById("detAluno").innerText = p.nome_aluno;
+document.getElementById("detNascimento").innerText = p.dt_nascimento || "-";
+document.getElementById("detMae").innerText = p.nome_mae || "-";
+document.getElementById("detTelefone").innerText = p.nr_tel_celular || "-";
+document.getElementById("detConclusao").innerText = p.conclusao;
+document.getElementById("detDescricao").innerText = p.descricao;
+document.getElementById("detData").innerText = p.date_added;
+document.getElementById("detStatus").innerText = p.status.toLowerCase() === "concluido" ? "Concluída" : "Pendente";
+new bootstrap.Modal(document.getElementById("modalDetalhar")).show();
+}
+function abrirEditar(id) {
+const p = todosPedidos.find(item => item.id === id);
+const usuario = JSON.parse(localStorage.getItem("usuario"));
+if (!p) return;
+document.getElementById("editId").value = p.id;
+document.getElementById("editIdTitulo").innerText = p.id;
+document.getElementById("editNomeAluno").value = p.nome_aluno;
+document.getElementById("editDtNascimento").value = p.dt_nascimento || "";
+document.getElementById("editConclusao").value = p.conclusao;
+document.getElementById("editNomeMae").value = p.nome_mae || "";
+document.getElementById("editCelular").value = p.nr_tel_celular || "";
+document.getElementById("editDescricao").value = p.descricao;
+document.getElementById("editStatus").value = p.status;
 const divStatus = document.getElementById("divEditStatus");
-    if (usuario.tipo === "secretaria") {
-    divStatus.classList.remove("d-none");
-    } else {
-    divStatus.classList.add("d-none");
-    }
-    new bootstrap.Modal(document.getElementById("modalEditar")).show();
-    }
+if (usuario.tipo === "secretaria") {
+divStatus.classList.remove("d-none");
+} else {
+divStatus.classList.add("d-none");
+}
+new bootstrap.Modal(document.getElementById("modalEditar")).show();
+}
 async function concluirPedido(id) {
-    await fetch(`${API_URL}/pedidos/${id}`/status, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ status: "concluido" })
-    });
-    const usuario = JSON.parse(localStorage.getItem("usuario"));
-    carregarPedidos(usuario);
+const res = await fetch(`${API_URL}/pedidos/${id}`/status, {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ status: "concluido" })
+});
+if (res.ok) {
+const usuario = JSON.parse(localStorage.getItem("usuario"));
+carregarPedidos(usuario);
+}
 }
 async function excluirPedido(id) {
-    if (!confirm('Tem certeza que deseja excluir o pedido #${id}?')) return;
-    const res = await fetch(`${API_URL}/pedidos/${id}`, {
-    method: "DELETE"
-    });
-    if (res.ok) {
-    const usuario = JSON.parse(localStorage.getItem("usuario"));
-    carregarPedidos(usuario);
-    }
+if (!confirm(`Tem certeza que deseja excluir o pedido #${id}?`)) return;
+const res = await fetch(`${API_URL}/pedidos/${id}`, {
+method: "DELETE"
+});
+if (res.ok) {
+const usuario = JSON.parse(localStorage.getItem("usuario"));
+carregarPedidos(usuario);
+}
 }
 function logout() {
-    localStorage.removeItem("usuario");
-    window.location.href = "index.html";
+localStorage.removeItem("usuario");
+window.location.href = "index.html";
 }
